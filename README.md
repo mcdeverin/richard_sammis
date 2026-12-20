@@ -1,14 +1,21 @@
 # Richard C. Sammis — Author Website
 
-A one-page, static author site for historical fiction novelist Richard C. Sammis: hero gallery, book features with excerpt drawers, biography and timeline, contact form, and footer.
+A small static site for historical fiction novelist Richard C. Sammis. Three pages, each set in its own pencil-and-watercolor scene:
 
-No build step and no dependencies. It's plain HTML, CSS and JavaScript, with fonts from Google Fonts (Cormorant Garamond and DM Sans).
+- **Richard C. Sammis** (`index.html`): a Long Island harbor. Short introduction, "Write to Richard" letter form, full biography in a pop-up.
+- **Awakening** (`awakening.html`): Dartmouth College, Hanover, 1939.
+- **Rescue** (`rescue.html`): a field in occupied France, 1942, with a Lysander waiting.
+
+Each book page has a one-line blurb, store links, and a "Read an excerpt" pop-up with the full synopsis and the excerpt.
+
+No build step and no dependencies. It's plain HTML, CSS and JavaScript, with Crimson Pro from Google Fonts.
 
 ```
-index.html        all content and markup, including the stand-in cover art (inline SVG)
-css/styles.css    design tokens, layout, motion
-js/main.js        header, nav underline / scroll spy, reveals, excerpt drawers, contact form
-assets/           favicon (add covers/ and portrait.jpg here)
+index.html, awakening.html, rescue.html   the three pages (edit the words here)
+css/styles.css     layout, type, motion
+js/main.js         scene fade-in and parallax, mobile panning, pop-ups, letter form
+assets/scenes/     the drawings, three layers per page (far / mid / near), as WebP
+tools/             the Python that draws the scenes
 ```
 
 ## Run it locally
@@ -21,16 +28,26 @@ Then open http://localhost:5195.
 
 ## Before launch
 
-1. **Book covers.** The covers are drawn stand-ins. Put the real files in `assets/covers/` and, in `index.html`, replace each `<svg class="cover">…</svg>` (two per book: hero pedestal and book feature) with
-   `<img class="cover" src="assets/covers/awakening.jpg" alt="Cover of Awakening by Richard C. Sammis" width="400" height="600">`.
-   Use a 2:3 image, at least 800 × 1200.
-2. **Author portrait.** In the hero, replace the `portrait__image` placeholder's contents with `<img src="assets/portrait.jpg" alt="Richard C. Sammis">`. A 4:5 image works best.
-3. **Excerpts.** Each `<dialog class="drawer">` near the end of `index.html` has placeholder text. Replace the placeholder paragraphs with the passage, one `<p>` per paragraph. Delete the `excerpt__note` line too.
-4. **Contact form.** Set `data-endpoint` on `#contact-form` to a form service URL (for example a Formspree form, `https://formspree.io/f/…`). Until then the form validates but tells visitors it isn't connected.
-5. **Store links.** Amazon and Bookshop.org links are ISBN searches. Goodreads links use Goodreads' ISBN redirect. Swap in direct product pages once confirmed:
+1. **Excerpts.** In `awakening.html` and `rescue.html`, the `<div class="excerpt">` inside the pop-up holds placeholder text. Replace the paragraphs with the passage, one `<p>` per paragraph, and delete the `excerpt__note` line.
+2. **Letter form.** Set `data-endpoint` on `#letter-form` in `index.html` to a form service URL (for example a Formspree form, `https://formspree.io/f/…`). Until then the form checks the fields but tells visitors it isn't connected.
+3. **Store links.** Amazon and Bookshop.org links are ISBN searches. Goodreads links use Goodreads' ISBN redirect. Swap in direct product pages once confirmed:
    - *Awakening* (Archway, 2018): ISBN 9781480858480
    - *Rescue* (Archway, 2023, 382 pp.): paperback ISBN 9781665740401, e-book 9781665740395
-6. **Goodreads author profile.** No profile URL was found, so the footer link opens a Goodreads search. Replace it with the profile URL.
+4. **Goodreads author profile.** No profile URL was found, so the Goodreads link at the bottom of each page opens a search. Replace it with the profile URL.
+
+## Redrawing the scenes
+
+The drawings are generated, not hand-made files:
+- `tools/sketch.py` is a small pencil-drawing kit (jittered strokes, hatching, shingles, stone, foliage).
+- `tools/wash.py` paints loose watercolor washes.
+- `tools/draw_scenes.py` composes the three scenes: buildings, trees and the characters (`AWAKENING_PEOPLE`, `RESCUE_PEOPLE`), plus the colors under them.
+
+```bash
+python3 tools/draw_scenes.py            # writes assets/scenes/*.svg (pencil and wash; large, not committed)
+python3 -E tools/render_scenes.py       # blends the watercolor under the pencil, writes the WebP files the site loads
+```
+
+Pass scene names to do just some: `python3 tools/draw_scenes.py rescue`. Rendering needs Google Chrome, `cwebp` (`brew install webp`), Pillow and numpy.
 
 ## Deploy
 
