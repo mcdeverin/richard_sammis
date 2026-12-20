@@ -49,6 +49,8 @@ python3 -E tools/render_scenes.py       # blends the watercolor under the pencil
 
 Pass scene names to do just some: `python3 tools/draw_scenes.py rescue`. Rendering needs Google Chrome, `cwebp` (`brew install webp`), Pillow and numpy.
 
+The buttons sit on watercolor brush strokes in each page's colors (sea blue, autumn orange, dusk blue). `python3 -E tools/buttons.py` paints them into `assets/buttons/<page>.webp`; each page's `<body class="page-…">` picks its stroke.
+
 ## Social posts
 
 `tools/social.py` makes a nine-post launch grid for Instagram (4:5) and TikTok (9:16) in `social/`. It alternates book posts in the site's style with WWII fact cards. `social/` is kept out of git because everything in this repo is published on the site. Its `captions.md` (posting order, captions, alt text and the sources for each fact) is written by hand, so back it up somewhere else.
