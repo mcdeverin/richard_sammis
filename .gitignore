@@ -1,3 +1,6 @@
 assets/scenes/*.svg
 __pycache__/
 .DS_Store
+tools/.cache/
+# social posts: kept local, since everything in this repo is served on richardcsammis.com
+social/

@@ -49,6 +49,17 @@ python3 -E tools/render_scenes.py       # blends the watercolor under the pencil
 
 Pass scene names to do just some: `python3 tools/draw_scenes.py rescue`. Rendering needs Google Chrome, `cwebp` (`brew install webp`), Pillow and numpy.
 
+## Social posts
+
+`tools/social.py` makes a nine-post launch grid for Instagram (4:5) and TikTok (9:16) in `social/`. It alternates book posts in the site's style with WWII fact cards. `social/` is kept out of git because everything in this repo is published on the site. Its `captions.md` (posting order, captions, alt text and the sources for each fact) is written by hand, so back it up somewhere else.
+
+```
+python3 -E tools/social.py          # all nine, both sizes, plus social/grid-preview.png
+python3 -E tools/social.py 3 7      # just posts 3 and 7
+```
+
+The wording and scene crops live in `POSTS` in `tools/social.py`. Scene crops are cached in `tools/.cache/`, so delete it after redrawing the scenes.
+
 ## Deploy
 
 Any static host works. On GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.
