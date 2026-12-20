@@ -113,8 +113,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .intro {
   width: 100%;
+  max-width: 42rem;
   margin: 0 auto;
-  padding: clamp(20px, 5.4vh, 68px) 22px clamp(8px, 2vh, 24px);
+  padding: clamp(22px, 7vh, 84px) 22px clamp(8px, 2vh, 24px);
   text-align: center;
 }
 
@@ -126,26 +127,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: var(--soft);
 }
 
-/* the book's name as wide as the page, like a wordmark; --fit is set per page */
 .title {
-  margin: .02em 0 .14em;
+  margin: .18em 0 .3em;
   font-family: var(--display);
-  font-size: min(var(--fit, 16vw), 23vh);
+  font-size: clamp(2.3rem, min(4.8vw, 7.4vh), 3.6rem);
   font-weight: 600;
-  line-height: .84;
-  letter-spacing: -.05em;
+  line-height: 1.04;
+  letter-spacing: -.035em;
   color: var(--ink);
-  white-space: nowrap;
-}
-.title--quiet {
-  max-width: 15em;
-  margin: .12em auto .3em;
-  font-size: clamp(2.1rem, min(4.3vw, 6.8vh), 4rem);
-  line-height: 1;
-  letter-spacing: -.04em;
-  white-space: normal;
   text-wrap: balance;
 }
+.title--quiet { font-size: clamp(1.9rem, min(3.6vw, 5.6vh), 2.8rem); }
 
 .text {
   max-width: 34rem;
@@ -491,7 +483,7 @@ html.has-sheet { overflow: hidden; }
   body { grid-template-rows: auto auto minmax(220px, 1fr); }
   .scene { min-height: 220px; }
   .intro { padding-top: 18px; }
-  .title--quiet { font-size: 1.9rem; }
+  .title--quiet { font-size: 1.75rem; }
   .text { font-size: 1rem; line-height: 1.55; }
   .button { margin-top: 16px; padding: 12px 26px 13px; }
 }
