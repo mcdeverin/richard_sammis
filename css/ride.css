@@ -1,0 +1,46 @@
+/* Awakening as one full-screen drawing to drive through. Loaded after styles.css, which still dresses the menu and the sheet. */
+html, body.page-ride { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.page-ride { background: #dde4e6; -webkit-touch-callout: none; }
+#world { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab;
+  -webkit-user-select: none; user-select: none; opacity: 0; transition: opacity 1.4s ease; }
+.is-ready #world { opacity: 1; }
+.is-going #world { cursor: grabbing; }
+.page-ride header { position: fixed; inset: 0 0 auto; z-index: 3; background: none; pointer-events: none; }
+.page-ride header a { pointer-events: auto; }
+.page-ride .menu, .place, .ride-intro { transition: color .8s ease, opacity .8s ease, transform .8s ease, visibility .8s; }
+
+.ride-intro { position: fixed; top: clamp(64px, 10.5vh, 104px); left: 50%; z-index: 2; width: min(34rem, 88vw); text-align: center; transform: translateX(-50%); }
+.ride-intro::before { content: ""; position: absolute; inset: -12% -22%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(240 241 238 / .82), rgb(240 241 238 / .5) 55%, transparent); }
+.ride-intro.is-away { opacity: 0; visibility: hidden; transform: translate(-50%, -10px); }
+.page-ride .ride-intro .title { margin: .1em 0 .18em; font-size: clamp(2.6rem, 6vw, 4rem); }
+.page-ride .ride-intro .text { margin: 0 auto; color: #3a3f46; }
+.page-ride .ride-intro .button { margin-top: 18px; }
+.page-ride .ride-intro .links { margin-top: 14px; justify-content: center; }
+
+.place { position: fixed; top: 11.5vh; left: 50%; z-index: 1; width: min(46rem, 86vw); text-align: center; transform: translate(-50%, 8px); opacity: 0; pointer-events: none; }
+.place.is-on { opacity: 1; transform: translate(-50%, 0); }
+.place__name { margin: 0; font: 600 clamp(1.8rem, 4.4vw, 3rem)/1.05 "Inter Tight", sans-serif; letter-spacing: -.03em; }
+.place__text { margin: .55rem 0 0; font-size: clamp(1rem, 1.5vw, 1.1rem); line-height: 1.5; }
+.is-night .place, .is-night .page-ride .menu, .is-night .page-ride .menu a { color: #f3efe4; }
+.is-night .page-ride .menu a::after { background: currentColor; }
+
+.hint { position: fixed; bottom: max(2.1rem, env(safe-area-inset-bottom)); left: 50%; z-index: 2; margin: 0; transform: translateX(-50%); padding: .55rem 1.1rem; border-radius: 99px;
+  color: #23262b; background: rgb(247 246 242 / .88); font-size: .95rem; white-space: nowrap; transition: opacity .8s ease; pointer-events: none; }
+.hint.is-gone { opacity: 0; }
+.go { position: fixed; bottom: max(1.5rem, env(safe-area-inset-bottom)); z-index: 2; width: 3.25rem; height: 3.25rem; padding: 0; border: 0; border-radius: 50%;
+  color: #23262b; background: rgb(247 246 242 / .88); font-size: 1.25rem; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
+.go--back { left: clamp(1rem, 4vw, 3rem); }
+.go--on { right: clamp(1rem, 4vw, 3rem); }
+.go:hover { background: #fff; }
+.go:focus-visible { outline: 2px solid #23262b; outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+.go:disabled { opacity: .35; cursor: default; }
+html:not(.js) .go, html:not(.js) .hint { display: none; }
+@media (max-height: 520px) { .page-ride .ride-intro .text, .page-ride .ride-intro .eyebrow { display: none; } .ride-intro { top: 48px; } }
+@media (prefers-reduced-motion: reduce) { #world, .place, .ride-intro, .page-ride .menu { transition-duration: .01s; } }
+
+/* The button here is a solid black pill, not the brush stroke the other pages use */
+.page-ride .button { min-width: 0; padding: 14px 30px 15px; font-weight: 500; letter-spacing: -.005em; color: #f5f3ee; background: #1f2328; border-radius: 999px;
+  transition: background-color .3s ease, box-shadow .7s ease, transform .7s ease; }
+.page-ride .button::before { content: none; }
+.page-ride .button:hover { background: #000; box-shadow: 0 14px 24px -16px rgb(31 35 40 / .55); }

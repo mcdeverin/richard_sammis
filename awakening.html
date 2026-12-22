@@ -12,7 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Awakening — a novel by Richard C. Sammis</title>
   <meta name="description" content="1939. Charlie Scudder and his Psi Upsilon brothers at Dartmouth College, until war in Europe turns his life in an unforeseen direction.">
-  <meta name="theme-color" content="#F5F3EE">
+  <meta name="theme-color" content="#dde4e6">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Awakening — a novel by Richard C. Sammis">
@@ -21,12 +21,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/styles.css?v=8">
-  <link rel="preload" as="image" href="assets/scenes/awakening-mid.webp">
+  <link rel="stylesheet" href="css/ride.css?v=1">
+  <link rel="preload" as="image" href="assets/ride/main-0.webp">
   <script>document.documentElement.classList.add('js');</script>
   <script type="speculationrules">{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Awakening", "author": {"@type": "Person", "name": "Richard C. Sammis", "jobTitle": "Novelist", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Dartmouth College"}, "homeLocation": {"@type": "Place", "name": "Naples, Florida"}}, "datePublished": "2018", "publisher": {"@type": "Organization", "name": "Archway Publishing"}, "genre": "Historical Fiction", "isbn": "9781480858480"}</script>
 </head>
-<body class="page-awakening">
+<body class="page-awakening page-ride">
   <a class="skip-link" href="#main">Skip to content</a>
   <header>
     <nav class="menu" aria-label="Main">
@@ -36,25 +37,18 @@
     </nav>
   </header>
 
-  <main class="intro" id="main">
+  <canvas id="world" role="img" aria-label="A pencil and watercolor drawing to travel through. Charlie Scudder drives a green 1930s sedan past a white college hall in autumn, a hockey game on a frozen pond, poker night in the window of a snowy brick fraternity house, and Commencement in spring. Then, by night, a small motorboat slips past a German harbour, a watchtower and its searchlight, toward a far shore at dawn."></canvas>
+  <main class="ride-intro" id="main">
     <p class="eyebrow">1939 · Dartmouth College</p>
     <h1 class="title"><cite>Awakening</cite></h1>
     <p class="text">Poker, hockey, and the brothers of Psi Upsilon—until war in Europe turns Charlie Scudder’s life in an unforeseen direction.</p>
     <button class="button" type="button" data-open="book" aria-haspopup="dialog">Read an excerpt</button>
     <ul class="links"><li><a href="https://www.amazon.com/s?k=9781480858480&amp;i=stripbooks" target="_blank" rel="noopener">Amazon</a></li><li><a href="https://bookshop.org/search?keywords=9781480858480" target="_blank" rel="noopener">Bookshop.org</a></li><li><a href="https://www.goodreads.com/book/isbn/9781480858480" target="_blank" rel="noopener">Goodreads</a></li></ul>
   </main>
-
-  <div class="scene" data-scene data-focus="0.45">
-    <div class="scene__scroller">
-      <div class="scene__track">
-        <img class="scene__layer" data-depth="5" src="assets/scenes/awakening-far.webp" alt="" width="3200" height="907" decoding="async">
-        <img class="scene__layer" data-depth="12" src="assets/scenes/awakening-mid.webp" alt="Pencil drawing of a white college hall with a cupola, elm trees, a brick fraternity house and a 1930s sedan" width="3200" height="907" decoding="async" fetchpriority="high">
-        <img class="scene__layer" data-depth="24" src="assets/scenes/awakening-near.webp" alt="" width="3200" height="907" decoding="async">
-      </div>
-    </div>
-    <p class="scene__caption">Hanover, New Hampshire, 1939</p>
-    <p class="scene__credit"><span>© <span data-year>2026</span> Richard C. Sammis</span><a href="https://www.goodreads.com/search?q=Richard+C.+Sammis" target="_blank" rel="noopener">Goodreads</a></p>
-  </div>
+  <div class="place" aria-live="polite"><p class="place__name"></p><p class="place__text"></p></div>
+  <p class="hint">Press and hold to drive</p>
+  <button class="go go--back" type="button" aria-label="Hold to go back">←</button>
+  <button class="go go--on" type="button" aria-label="Hold to go on">→</button>
 
   <dialog class="sheet" id="book" aria-labelledby="book-title">
     <button class="sheet__close" type="button" data-close>Close</button>
@@ -77,5 +71,6 @@
   </dialog>
 
   <script src="js/main.js" defer></script>
+  <script src="js/ride.js?v=2" defer></script>
 </body>
 </html>
